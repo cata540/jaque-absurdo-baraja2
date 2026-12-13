@@ -188,7 +188,7 @@ export const Todas: React.FC<{t: number; at: number; hasta: number}> = ({t, at, 
 			<Cielo t={t} />
 			<div style={camara(t, densifica([[at, 1520, 760, 1.7], [at + 0.8, 1520, 760, 1.7], [plan - 0.4, 960, 540, 1], [plan + 0.4, 960, 540, 1.04], [Math.max(plan + 1.2, hasta - 1), 960, 580, 1.1]]))}>
 				{t < plan - 0.2 && <>
-					<Losa t={t} at={at + 0.6} x={960} y={40} s={100} c={ORO}>5 – 0</Losa>
+					<Losa t={t} at={at + 0.6} x={960} y={40} s={100} c={ORO}>3 – 2</Losa>
 					{CUATRO.map((k, i) => { const a = at + 0.55 + i * 0.4; const x = 1480 - i * 360, y = 860 - i * 90; return <React.Fragment key={k}>
 						<Rama x={x} y={y} w={380} h={1100 - y} r={8} />
 						{t >= a && <><Ilustracion k={k} x={x + 40} y={y - 290 - ramp(t, a, a + 0.3, 600, 0, dentro)} s={300} /><Escarcha t={t} at={a + 0.3} x={x + 190} y={y} col="#eafcff" /></>}
@@ -218,7 +218,7 @@ export const Victoria: React.FC<{t: number; at: number}> = ({t, at}) => {
 			{t < preg - 0.15 && <>
 				{CINCO.map((k, i) => <Ilustracion key={k} k={k} x={60 + i * 285} y={560 - Math.abs(Math.sin(t * 3.4 + i)) * 40} s={290} st={{scale: `${pop(t, at + 0.2 + i * 0.1)}`}} />)}
 				<Losa t={t} at={at + 0.3} x={960} y={70} s={66} c={ORO}>GANA LA BARAJA MALDITA</Losa>
-				<Losa t={t} at={at + 2.0} x={960} y={330} s={160} c="#fff">6 – 0</Losa>
+				<Losa t={t} at={at + 2.0} x={960} y={330} s={160} c="#fff">4 – 2</Losa>
 			</>}
 			{t >= preg - 0.15 && <>
 				<Txt x={960} y={60} s={62} centro borde={14}>¿QUÉ PERSONAJE ES MÁS PELIGROSO?</Txt>
