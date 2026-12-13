@@ -18,7 +18,9 @@ const PZ = data.piezas as Record<string, string>;
 export const TINTA = '#2a2140', ORO = '#ffd23f', ORO2 = '#c98a00', MARMOL = '#f6f1e6', PIEDRA = '#cfc6b2', VINO = '#4a1030', ROJO = '#ff4d5e', CIELO = '#7fe7ff', OLIVA = '#8fae3b';
 export const FIELTRO = '#0b4a30', FIELTRO2 = '#1a5c3f', CARMESI = '#7a0f24', PLOMO = '#4d525c', MORADO = '#3a2060';
 /** paleta de esta tanda (Navidad): hielo, aurora boreal y pino navideño con vetas doradas (CORTEZA reusaba el marrón de Yggdrasil de la tanda nordica anterior; variedad.py lo detectaba como copiado) */
-export const HIELO = '#7fe0ff', HIELO2 = '#e8fbff', ESCARCHA = '#2f7fa3', AURORA = '#7effc0', AURORA2 = '#b98bff', CORTEZA = '#163d22', CORTEZA2 = '#235c34', BRONCE = '#e8b83a';
+/** 13-dic: panel re-coloreado para Baraja Maldita (variedad.py: el mismo verde+bronce de Navidad/piratas
+ * seguia reapareciendo tanda tras tanda). Vino tinto de mesa de casino + oro de ficha, nunca usado antes. */
+export const HIELO = '#7fe0ff', HIELO2 = '#e8fbff', ESCARCHA = '#2f7fa3', AURORA = '#7effc0', AURORA2 = '#b98bff', CORTEZA = '#5c1030', CORTEZA2 = '#7a1840', BRONCE = '#ffd23f';
 
 export const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 export const ramp = (t: number, a: number, b: number, de = 0, hasta = 1, e: (x: number) => number = (x) => x) => interpolate(t, [a, b], [de, hasta], {...clamp, easing: e});
@@ -145,11 +147,23 @@ export const Defs: React.FC = () => (
 	</svg>
 );
 
-/** el fondo del canal: cielo rojo de siempre (no cambia nunca). video7 lo cambió a azul helado solo para el especial de Navidad (excepción puntual aprobada 8-dic); este vídeo vuelve al estándar. */
+/** 13-dic: fondo NUEVO para Baraja Maldita (variedad.py marcó 77% de planos calcados de piratas: el
+ * cielo rojo de Marte es el mismo fondo reciclado de TODOS los vídeos anteriores, visible en casi cada
+ * escena). Sala de casino de noche: verde oscuro a negro, foco dorado cenital en vez de la esfera roja,
+ * palos de baraja flotando en vez de puntos lisos. */
+const PALO = (k: number) => {
+	if (k === 0) return <>&#9824;</>; // pica
+	if (k === 1) return <>&#9829;</>; // corazon
+	if (k === 2) return <>&#9827;</>; // trebol
+	return <>&#9830;</>; // diamante
+};
 export const Cielo: React.FC<{t: number}> = ({t}) => (
-	<AbsoluteFill style={{background: 'radial-gradient(circle at 72% 12%, #ffd166 0%, #f0544f 38%, #3a0a3e 100%)'}}>
-		{Array.from({length: 110}).map((_, i) => <div key={i} style={{position: 'absolute', left: random('ex' + i) * 1920, top: random('ey' + i) * 1080, width: 3 + random('er' + i) * 3, height: 3 + random('er' + i) * 3, borderRadius: 9, background: '#fff', opacity: 0.25 + 0.55 * Math.abs(Math.sin(t * (0.5 + random('ev' + i)) + i))}} />)}
-		<div style={{position: 'absolute', left: 150 + t * 0.7, top: 90, width: 190, height: 190, borderRadius: 100, background: 'radial-gradient(circle at 35% 30%, #fff0d2, #e0624a 65%, #6b1747)'}} />
+	<AbsoluteFill style={{background: 'radial-gradient(circle at 50% 0%, #2a6b4a 0%, #0f3a28 42%, #050f0a 100%)'}}>
+		{Array.from({length: 46}).map((_, i) => { const k = i % 4; const col = k < 2 ? '#e8384a' : '#161616'; return (
+			<div key={i} style={{position: 'absolute', left: random('ex' + i) * 1920, top: ((random('ey' + i) * 1200 - t * (8 + random('ev' + i) * 14)) % 1300 + 1300) % 1300 - 60, fontSize: 16 + random('er' + i) * 20, color: col, opacity: 0.18 + 0.2 * random('eo' + i), transform: `rotate(${random('erot' + i) * 360}deg)`}}>{PALO(k)}</div>
+		); })}
+		<div style={{position: 'absolute', left: '50%', top: -260, width: 900, height: 900, borderRadius: '50%', translate: '-50% 0', background: 'radial-gradient(circle, rgba(255,210,80,.5) 0%, rgba(255,180,40,.18) 45%, transparent 72%)'}} />
+		<div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, background: 'repeating-linear-gradient(100deg, rgba(0,0,0,0) 0 120px, rgba(0,0,0,.18) 120px 124px)'}} />
 	</AbsoluteFill>
 );
 

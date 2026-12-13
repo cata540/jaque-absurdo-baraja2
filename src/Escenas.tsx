@@ -162,7 +162,7 @@ export const Fin: React.FC<{r: number; t: number; at: number; hasta: number}> = 
 						<div style={{position: 'absolute', left: 90 + l * 790, top: 160, width: 540, display: 'flex', flexWrap: 'wrap', gap: 12}}>
 							{Array.from({length: 6}).map((_, i) => <svg key={i} viewBox="0 0 100 100" width={56} height={56} style={{opacity: i < (t >= sube ? marc[l] : ant[l]) ? 1 : 0.22}}>
 								{l ? <><circle cx={50} cy={50} r={44} fill="#5a6b78" stroke={TINTA} strokeWidth={6} /><circle cx={50} cy={50} r={14} fill={TINTA} /><rect x={44} y={2} width={12} height={22} fill="#5a6b78" stroke={TINTA} strokeWidth={5} /><rect x={44} y={76} width={12} height={22} fill="#5a6b78" stroke={TINTA} strokeWidth={5} /><rect x={2} y={44} width={22} height={12} fill="#5a6b78" stroke={TINTA} strokeWidth={5} /><rect x={76} y={44} width={22} height={12} fill="#5a6b78" stroke={TINTA} strokeWidth={5} /></> :
-									<><ellipse cx={50} cy={46} rx={30} ry={34} fill="#f3e8d6" stroke={TINTA} strokeWidth={6} /><circle cx={38} cy={42} r={7} fill={TINTA} /><circle cx={62} cy={42} r={7} fill={TINTA} /><path d="M32 60 Q50 76 68 60" stroke={TINTA} strokeWidth={6} fill="none" /><path d="M30 82 L40 96 L50 82 L60 96 L70 82" stroke={TINTA} strokeWidth={7} fill="none" /></>}
+									<><circle cx={50} cy={50} r={44} fill="#f3e8d6" stroke={TINTA} strokeWidth={6} /><path d="M50 22 C34 38 24 48 24 60 C24 70 32 76 40 72 C38 80 34 86 28 90 L72 90 C66 86 62 80 60 72 C68 76 76 70 76 60 C76 48 66 38 50 22 Z" fill={TINTA} /></>}
 							</svg>)}
 						</div>
 					</React.Fragment>)}

@@ -94,7 +94,7 @@ export const Intro: React.FC<{t: number; hasta: number}> = ({t, hasta}) => {
 	return (
 		<AbsoluteFill>
 			{corte === undefined || t < corte ? <Revelacion t={t} L={L} /> : <Precio t={t} L={L} hasta={hasta} />}
-			{corte !== undefined && <AbsoluteFill style={{background: '#163d22', opacity: t >= corte ? ramp(t, corte, corte + 0.2, 0.85, 0) : 0}} />}
+			{corte !== undefined && <AbsoluteFill style={{background: '#5c1030', opacity: t >= corte ? ramp(t, corte, corte + 0.2, 0.85, 0) : 0}} />}
 		</AbsoluteFill>
 	);
 };
